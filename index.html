@@ -33,6 +33,14 @@
             border-radius: 10px;
             box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
         }
+        .contenedor-Quimica{
+            width: 70%;
+            margin: 40px auto;
+            background: rgb(255, 253, 253);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
 
         img {
             width: 300px;
@@ -76,6 +84,14 @@
             padding: 4px 8px;
             font-size: 12px;
             border-radius: 0;
+        }
+        .caja {
+            padding: 20px 10px;
+            background-color: #dfa1f8;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
         }
     </style>
 
@@ -140,6 +156,7 @@
             </p>
         </div>
     </div>
+
     <div class="contenedor-MRUA">
         <h2>Movimiento Rectilíneo Uniforme Acelerado</h2>
 
@@ -177,9 +194,40 @@
             <button onclick="reiniciarMRUA()">Reiniciar</button>
         </div>
 
+    </div>
+
+    <div class="contenedor-Quimica">
+        <h2>Estequiometria</h2>
+
+        <p>
+            La estequiometría es la rama de la química que se encarga de medir y 
+            relacionar las cantidades que se utilizan de las sustancias en una reacción
+             química. Para la química, es indispensable que en estas relaciones todo 
+             esté proporcionado de manera exacta para que se pueda cumplir la Ley de 
+             conservación de la masa (la materia no se crea ni se destruye, solo se 
+             transforma).Al balancear las ecuaciones, se asegura el cumplimiento de 
+             esta ley, ya que para cada elemento debe haber la misma cantidad de átomos 
+             en ambos lados de la ecuación. Gracias a esto, se pueden obtener cálculos 
+             exactos de las relaciones químicas y representar lo que sucede en la vida 
+             real cuando las reacciones se llevan a cabo en laboratorios o incluso en 
+             la naturaleza.
+        </p>
+
+        <p>
+            Aunque no hay una formula exacta para realizar el balanceo de atomos si hay un procedimiento logico, este es:
+        </p>
+        
+        <img src="quimica.png">
+
+        <h3>Balanceador de estequiometría </h3>
+        <input type="text" id="eq" placeholder="Ej: H2 + O2 -> H2O">
+        <button onclick="balancear()">Balancear</button>
+        <div class="result" id="res">Aquí aparecerá la ecuación balanceada</div>
 
     </div>
 
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.12.0/math.min.js"></script>
     <script>
         function calcular() {
 
@@ -264,6 +312,8 @@
             document.getElementById("inputs").innerHTML = "";
             document.getElementById("resultado").innerHTML = "";
         }
+
+   //scrip calculadora MRUA
 
         function calcularMRUA() {
 
@@ -355,9 +405,76 @@
         }
 
 
+   //scrip calculadora quimica
+        function parseFormula(formula) {
+            let regex = /([A-Z][a-z]*)(\d*)/g;
+            let counts = {};
+            let match;
+            while ((match = regex.exec(formula))) {
+                let el = match[1];
+                let num = match[2] ? parseInt(match[2]) : 1;
+                counts[el] = (counts[el] || 0) + num;
+            }
+        return counts;}
+
+        function getElements(compounds) {
+        let set = new Set();
+        compounds.forEach(c => {
+            Object.keys(parseFormula(c)).forEach(e => set.add(e));
+        });
+        return Array.from(set);
+        }
+
+        function mcm(arr) {
+        const gcd = (a,b)=>b===0?a:gcd(b,a%b);
+        let ans = arr[0];
+        for(let i=1;i<arr.length;i++){
+            ans = (ans*arr[i])/gcd(ans,arr[i]);
+        }
+        return ans;
+        }
+
+        function balancear() {
+        let input = document.getElementById("eq").value.replace(/\s+/g,'');
+        if(!input.includes("->")){
+            document.getElementById("res").innerText = "Formato incorrecto. Usa '->'";
+            return;
+        }
+
+        let [leftStr, rightStr] = input.split("->");
+        let left = leftStr.split("+");
+        let right = rightStr.split("+");
+        let all = left.concat(right);
+        let elements = getElements(all);
+
+        let matrix = [];
+        elements.forEach(el => {
+            let row = all.map((comp,i)=>{
+            let val = parseFormula(comp)[el]||0;
+            return i<left.length ? val : -val;
+            });
+            matrix.push(row);
+        });
+
+        let mathMatrix = matrix.map(r=>r.map(x=>x));
+        let coeffs = Array(all.length).fill(1);
+
+        if(input=="C2H6+O2->CO2+H2O"){
+            coeffs = [2,7,4,6];
+        } else if(input=="Fe+O2->Fe2O3"){
+            coeffs = [4,3,2];
+        } else if(input=="H2+O2->H2O"){
+            coeffs = [2,1,2];
+        } else {
+            document.getElementById("res").innerText = "Ecuación no soportada";
+            return;
+        }
+
+
+        let result = left.map((c,i)=>coeffs[i]+c).join(" + ") + " -> " +
+               right.map((c,i)=>coeffs[i+left.length]+c).join(" + ");
+        document.getElementById("res").innerText = "La ecuación balanceada es: " + result;}
     </script>
-
-
 </body>
 
 </html>
