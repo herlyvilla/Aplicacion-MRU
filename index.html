@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Programa de aplicaciones</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #bedcf3;
+            text-align: center;
+        }
+
+        h2 {
+            color: rgb(11, 11, 11)
+        }
+
+        .contenedor-MRU {
+            width: 70%;
+            margin: 40px auto;
+            background: rgb(255, 253, 253);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .contenedor-MRUA {
+            width: 70%;
+            margin: 40px auto;
+            background: rgb(255, 253, 253);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 300px;
+            height: auto;
+            margin: 15px 0;
+        }
+
+        select,
+        input,
+        button {
+            padding: 8px;
+            margin: 8px;
+            border-radius: 5px;
+            border: 1px solid #174060;
+            background-color: #f1f1f1;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #bedcf3;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .respuesta-ejercicio input {
+            padding: 5px;
+            width: 150px;
+        }
+
+        .respuesta-ejercicio button {
+            padding: 4px 8px;
+            font-size: 12px;
+            border-radius: 0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="contenedor-MRU">
+
+        <h2>Movimiento Rectilíneo Uniforme</h2>
+
+        <p>
+            El movimiento rectilíneo uniforme (MRU) es un tipo de movimiento en física en el que un objeto se mueve en
+            línea recta con una velocidad constante.
+            Esto quiere decir que el objeto recorre distancias iguales en tiempos iguales y no cambia su velocidad
+            durante su movimiento.
+        </p>
+
+        <p>
+            La fórmula que se emplea para hallar el MRU es:
+        </p>
+
+        <img
+            src="https://matemovil.com/wp-content/uploads/2020/01/movimiento-rectil%C3%ADneo-uniforme-f%C3%B3rmulas-01.jpg">
+
+        <h3>Herramienta de cálculo MRU</h3>
+
+        <label>Elige una opción</label>
+
+        <select id="opcion" onchange="calcular()">
+            <option value="">Selecciona</option>
+            <option value="1">Calcular Distancia</option>
+            <option value="2">Calcular Velocidad</option>
+            <option value="3">Calcular Tiempo</option>
+        </select>
+
+        <div id="inputs"></div>
+
+        <h3 id="resultado"></h3>
+        <div class="botones">
+            <button onclick="reiniciarMRU()">Reiniciar</button>
+        </div>
+
+        <div id="ejercicios">
+            <h2>Ejercicios de practica</h2>
+            <p>
+                1. Un coche se mueve en linea recta con velocidad constangte de 20 m/s ¿Que distancia recorre en 5s si
+                el movimiento es un MRU?
+            </p>
+
+            <p>
+                2. Un corredor avanza en linea recta con una velocidad constante. Si recorre 300m en 60s ¿Cual es su
+                velocidad media en MRU?
+            </p>
+
+            <p>
+                3. Un ciclista se mueve en MRU a 8 m/s ¿Cuánto tiempo tarda en recorrer 400m?
+            </p>
+            <p>
+                4. Un autobús realiza un recorrido rectilinea de 9km en 30min con velocidad constante. ¿Cual es su
+                velocidad en unidades del Sistema Internacional(m/s)?
+            </p>
+        </div>
+    </div>
+    <div class="contenedor-MRUA">
+        <h2>Movimiento Rectilíneo Uniforme Acelerado</h2>
+
+        <p>
+            El Movimiento Rectilíneo Uniformemente Acelerado (MRUA) es un tipo de movimiento en el que un objeto se
+            desplaza en línea recta
+            y su aceleración permanece constante durante todo el movimiento. Esto significa que la velocidad del objeto
+            cambia de manera
+            uniforme con el tiempo, es decir, aumenta o disminuye siempre en la misma cantidad en intervalos de tiempo
+            iguales.
+        </p>
+
+        <p>
+            La fórmula que se emplea para hallar el MRUA es:
+        </p>
+        <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTIF288zT2r1NAEfGf4TgUhiTQNF7s3xrKku5WeSW9UaegmVsHlBaXwS82CUzZwucXQm4&usqp=CAU">
+
+        <h3>Herramienta de cálculo MRUA</h3>
+
+        <label>Elige una opción</label>
+
+        <select id="opcionMRUA" onchange="calcularMRUA()">
+            <option value="">Selecciona</option>
+            <option value="1">Calcular Velocidad Final</option>
+            <option value="2">Calcular Aceleración</option>
+            <option value="3">Calcular Tiempo</option>
+        </select>
+
+        <div id="inputsMRUA"></div>
+
+        <h3 id="resultadoMRUA"></h3>
+
+        <div class="botones">
+            <button onclick="reiniciarMRUA()">Reiniciar</button>
+        </div>
+
+
+    </div>
+
+    <script>
+        function calcular() {
+
+            let op = document.getElementById("opcion").value;
+            let inputsDiv = document.getElementById("inputs");
+            let resultado = document.getElementById("resultado");
+
+            inputsDiv.innerHTML = "";
+            resultado.innerHTML = "";
+
+            if (op === "1") {
+                inputsDiv.innerHTML = `
+                <input type="number" id="v" placeholder="Velocidad (v)">
+                <input type="number" id="t" placeholder="Tiempo (t)">
+                <br>
+                <button onclick="calcularDistancia()">Calcular Distancia</button>
+                `;
+            }
+
+            else if (op === "2") {
+                inputsDiv.innerHTML = `
+                <input type="number" id="d" placeholder="Distancia (d)">
+                <input type="number" id="t" placeholder="Tiempo (t)">
+                <br>
+                <button onclick="calcularVelocidad()">Calcular Velocidad</button>
+                `;
+            }
+
+            else if (op === "3") {
+                inputsDiv.innerHTML = `
+                <input type="number" id="d" placeholder="Distancia (d)">
+                <input type="number" id="v" placeholder="Velocidad (v)">
+                <br>
+                <button onclick="calcularTiempo()">Calcular Tiempo</button>
+                `;
+            }
+
+            else {
+                resultado.innerHTML = "Selecciona una opción válida";
+            }
+
+        }
+
+        function calcularDistancia() {
+            let v = parseFloat(document.getElementById("v").value);
+            let t = parseFloat(document.getElementById("t").value);
+
+            if (isNaN(v) || isNaN(t)) {
+                document.getElementById("resultado").innerHTML = "Por favor ingresa todos los valores";
+                return;
+            }
+
+            document.getElementById("resultado").innerHTML = "Distancia = " + (v * t);
+        }
+
+        function calcularVelocidad() {
+            let d = parseFloat(document.getElementById("d").value);
+            let t = parseFloat(document.getElementById("t").value);
+
+            if (isNaN(d) || isNaN(t)) {
+                document.getElementById("resultado").innerHTML = "Por favor ingresa todos los valores";
+                return;
+            }
+
+            document.getElementById("resultado").innerHTML = "Velocidad = " + (d / t);
+        }
+
+        function calcularTiempo() {
+            let d = parseFloat(document.getElementById("d").value);
+            let v = parseFloat(document.getElementById("v").value);
+
+            if (isNaN(d) || isNaN(v)) {
+                document.getElementById("resultado").innerHTML = "Por favor ingresa todos los valores";
+                return;
+            }
+
+            document.getElementById("resultado").innerHTML = "Tiempo = " + (d / v);
+        }
+
+        function reiniciarMRU() {
+            document.getElementById("opcion").value = "";
+            document.getElementById("inputs").innerHTML = "";
+            document.getElementById("resultado").innerHTML = "";
+        }
+
+        function calcularMRUA() {
+
+            let op = document.getElementById("opcionMRUA").value;
+            let inputsDiv = document.getElementById("inputsMRUA");
+            let resultado = document.getElementById("resultadoMRUA");
+
+            inputsDiv.innerHTML = "";
+            resultado.innerHTML = "";
+
+            if (op === "1") {
+                inputsDiv.innerHTML = `
+                <input type="number" id="v0" placeholder="Velocidad inicial (v0)">
+                <input type="number" id="a" placeholder="Aceleración (a)">
+                <input type="number" id="t" placeholder="Tiempo (t)">
+                <br>
+                <button onclick="calcularVelocidadFinal()">Calcular Velocidad Final</button>
+                `;
+            }
+
+            else if (op === "2") {
+                inputsDiv.innerHTML = `
+                <input type="number" id="v" placeholder="Velocidad final (v)">
+                <input type="number" id="v0" placeholder="Velocidad inicial (v0)">
+                <input type="number" id="t" placeholder="Tiempo (t)">
+                <br>
+                <button onclick="calcularAceleracion()">Calcular Aceleración</button>
+                `;
+            }
+
+            else if (op === "3") {
+                inputsDiv.innerHTML = `
+                <input type="number" id="v" placeholder="Velocidad final (v)">
+                <input type="number" id="v0" placeholder="Velocidad inicial (v0)">
+                <input type="number" id="a" placeholder="Aceleración (a)">
+                <br>
+                <button onclick="calcularTiempoMRUA()">Calcular Tiempo</button>
+                `;
+            }
+
+            else {
+                resultado.innerHTML = "Selecciona una opción válida";
+            }
+        }
+        
+        function calcularVelocidadFinal() {
+
+            let v0 = parseFloat(document.getElementById("v0").value);
+            let a = parseFloat(document.getElementById("a").value);
+            let t = parseFloat(document.getElementById("t").value);
+
+            let v = v0 + (a * t);
+
+            document.getElementById("resultadoMRUA").innerHTML =
+                "Velocidad final = " + v + " m/s";
+
+        }
+        
+        function calcularAceleracion() {
+
+            let v = parseFloat(document.getElementById("v").value);
+            let v0 = parseFloat(document.getElementById("v0").value);
+            let t = parseFloat(document.getElementById("t").value);
+
+            let a = (v - v0) / t;
+
+            document.getElementById("resultadoMRUA").innerHTML =
+                "Aceleración = " + a + " m/s²";
+
+        }
+        
+        function calcularTiempoMRUA() {
+
+            let v = parseFloat(document.getElementById("v").value);
+            let v0 = parseFloat(document.getElementById("v0").value);
+            let a = parseFloat(document.getElementById("a").value);
+
+            let t = (v - v0) / a;
+
+            document.getElementById("resultadoMRUA").innerHTML =
+                "Tiempo = " + t + " s";
+
+        }
+        
+        function reiniciarMRUA() {
+            document.getElementById("opcionMRUA").value = "";
+            document.getElementById("inputsMRUA").innerHTML = "";
+            document.getElementById("resultadoMRUA").innerHTML = "";
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
